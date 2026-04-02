@@ -1,0 +1,200 @@
+
+
+def bai1():
+    arr = []
+    for i in range(5):
+        s = input(f"Nhập chuỗi thứ {i+1}: ")
+        arr.append(s)
+
+    print("Ban đầu:", arr)
+
+    for i in range(1, len(arr)):
+        key = arr[i]
+        j = i - 1
+
+        while j >= 0 and len(arr[j]) < len(key):
+            arr[j + 1] = arr[j]
+            j -= 1
+
+        arr[j + 1] = key
+        print(f"Bước {i}: {arr}")
+
+    print("Kết quả:", arr)
+    return arr
+
+
+
+def bai2(arr):
+    def binary_search(arr, target):
+        left, right = 0, len(arr) - 1
+        while left <= right:
+            mid = (left + right) // 2
+            if arr[mid] == target:
+                return mid
+            elif arr[mid] < target:
+                right = mid - 1
+            else:
+                left = mid + 1
+        return -1
+
+    target = input("Nhập chuỗi cần tìm: ")
+    pos = binary_search(arr, target)
+
+    if pos != -1:
+        print("Tìm thấy tại vị trí:", pos)
+    else:
+        print("Không tìm thấy")
+
+
+def bai3():
+    nums = list(map(int, input("Nhập số: ").split()))
+    even = [x for x in nums if x % 2 == 0]
+    print("Số chẵn:", even)
+    print("Tổng:", sum(even))
+
+
+
+def bai4():
+    lst = [1, 3, 5, 7]
+    lst.append(10)
+
+    k = int(input("Nhập k: "))
+    print("Số lần xuất hiện:", lst.count(k))
+
+    def is_prime(n):
+        if n < 2:
+            return False
+        for i in range(2, int(n**0.5)+1):
+            if n % i == 0:
+                return False
+        return True
+
+    tong = sum(x for x in lst if is_prime(x))
+    print("Tổng số nguyên tố:", tong)
+
+    lst.sort()
+    print("Danh sách:", lst)
+
+    lst.clear()
+    print("Sau khi xóa:", lst)
+
+
+
+def bai5():
+    d = {"a": 1, "b": 2, "c": 3}
+    key = input("Nhập key: ")
+    print("Tồn tại" if key in d else "Không tồn tại")
+
+
+
+def bai6():
+    n = int(input("Nhập số người: "))
+    d = {}
+    for _ in range(n):
+        name = input("Tên: ")
+        age = int(input("Tuổi: "))
+        d[name] = age
+
+    avg = sum(d.values()) / len(d)
+    print("Tuổi trung bình:", avg)
+
+
+def bai7():
+    name = input("Tên: ")
+    age = input("Tuổi: ")
+    id = input("ID: ")
+
+    with open("nhanvien.txt", "w", encoding="utf-8") as f:
+        f.write(f"{name}, {age}, {id}")
+
+    with open("nhanvien.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["Tên", "Tuổi", "ID"])
+        writer.writerow([name, age, id])
+
+    print("Đã lưu file!")
+
+
+def bai8():
+    sv = ("An", 20, 8.5)
+    ten, tuoi, diem = sv
+    print(ten, tuoi, diem)
+
+
+
+def bai9():
+    m = int(input("Nhập dòng: "))
+    n = int(input("Nhập cột: "))
+
+    A, B = [], []
+
+    print("Nhập A:")
+    for _ in range(m):
+        row = list(map(int, input().split()))
+        if len(row) != n:
+            print("Lỗi!")
+            return
+        A.append(row)
+
+    print("Nhập B:")
+    for _ in range(m):
+        row = list(map(int, input().split()))
+        if len(row) != n:
+            print("Lỗi!")
+            return
+        B.append(row)
+
+    C = []
+    for i in range(m):
+        row = []
+        for j in range(n):
+            row.append(A[i][j] + B[i][j])
+        C.append(row)
+
+    print("Kết quả:")
+    for r in C:
+        print(r)
+
+
+arr_saved = []
+
+while True:
+    print("\n===== MENU =====")
+    print("1. Bài 1")
+    print("2. Bài 2")
+    print("3. Bài 3")
+    print("4. Bài 4")
+    print("5. Bài 5")
+    print("6. Bài 6")
+    print("7. Bài 7")
+    print("8. Bài 8")
+    print("9. Bài 9")
+    print("0. Thoát")
+
+    choice = input("Chọn: ")
+
+    if choice == "1":
+        arr_saved = bai1()
+    elif choice == "2":
+        if arr_saved:
+            bai2(arr_saved)
+        else:
+            print("Chạy bài 1 trước!")
+    elif choice == "3":
+        bai3()
+    elif choice == "4":
+        bai4()
+    elif choice == "5":
+        bai5()
+    elif choice == "6":
+        bai6()
+    elif choice == "7":
+        bai7()
+    elif choice == "8":
+        bai8()
+    elif choice == "9":
+        bai9()
+    elif choice == "0":
+        break
+    else:
+        print("Chọn sai!")
